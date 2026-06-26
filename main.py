@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import firebase_admin
@@ -39,6 +40,10 @@ class DeductRequest(BaseModel):
     amount: float
 
 @app.get("/")
+# 🚀 Render কে সজাগ রাখার জন্য স্পেশাল লাইটওয়েট রুট
+@app.get("/ping", response_class=PlainTextResponse)
+def ping():
+    return "OK"
 def root():
     return {"message": "Referral Backend is Running 100% Perfectly!"}
 
